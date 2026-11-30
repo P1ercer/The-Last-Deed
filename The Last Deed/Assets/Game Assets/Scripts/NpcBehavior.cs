@@ -537,6 +537,17 @@ public class NpcBehavior : MonoBehaviour
             holdPoint.position,
             holdPoint.rotation);
     }
+
+    public List<MissionStage> MissionStages =>
+        missionStages;
+
+    public int MissionStageCount =>
+        missionStages.Count;
+
+    public bool IsMissionStageComplete(int stageIndex)
+    {
+        return stageIndex < currentMissionStageIndex;
+    }
 }
 
 [System.Serializable]
