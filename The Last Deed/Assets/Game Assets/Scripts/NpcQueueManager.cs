@@ -268,11 +268,14 @@ namespace GameAssets.Scripts
         {
             if (!CanMakeDecision())
             {
+                Debug.LogWarning(
+                    "AcceptNpc was rejected because the NPC is not ready for a decision.",
+                    this);
+
                 return false;
             }
 
-            NpcBehavior acceptedNpc =
-                npcs[0];
+            NpcBehavior acceptedNpc = npcs[0];
 
             AcceptedNpc = acceptedNpc;
 
@@ -282,24 +285,29 @@ namespace GameAssets.Scripts
                 acceptedNpc);
 
             acceptedNpc.transform.SetParent(null, true);
-
             DontDestroyOnLoad(acceptedNpc.gameObject);
 
-            onNpcAccepted?.Invoke();
+            string sceneName = acceptedNpcSceneName == null
+                ? string.Empty
+                : acceptedNpcSceneName.Trim();
 
-            if (!string.IsNullOrWhiteSpace(acceptedNpcSceneName))
+            if (!string.IsNullOrEmpty(sceneName))
             {
+                acceptedNpcSceneName = sceneName;
+
                 StartCoroutine(
                     LoadAcceptedNpcScene());
             }
             else
             {
-                Debug.LogWarning(
+                Debug.LogError(
                     "NpcQueueManager requires an accepted NPC scene name.",
                     this);
             }
 
             acceptedNpc.CompleteObjective();
+
+            onNpcAccepted?.Invoke();
 
             return true;
         }
@@ -538,10 +546,70 @@ namespace GameAssets.Scripts
 
         private IEnumerator LoadAcceptedNpcScene()
         {
-            yield return null;
+            string sceneName = acceptedNpcSceneName == null
+                ? string.Empty
+                : acceptedNpcSceneName.Trim();
 
-            SceneManager.LoadScene(
-                acceptedNpcSceneName);
+            if (string.IsNullOrEmpty(sceneName))
+            {
+                Debug.LogError(
+                    "Accepted NPC scene name is empty.",
+                    this);
+
+                yield break;
+            }
+
+            Time.timeScale = 1f;
+
+            Debug.Log(
+                $"Starting async load for scene '{sceneName}'.",
+                this);
+
+            AsyncOperation loadOperation =
+                SceneManager.LoadSceneAsync(
+                    sceneName,
+                    LoadSceneMode.Single);
+
+            if (loadOperation == null)
+            {
+                Debug.LogError(
+                    $"Unity could not start loading scene '{sceneName}'.",
+                    this);
+
+                yield break;
+            }
+
+            loadOperation.allowSceneActivation = true;
+
+            float elapsedTime = 0f;
+            const float loadTimeout = 30f;
+
+            while (!loadOperation.isDone)
+            {
+                elapsedTime += Time.unscaledDeltaTime;
+
+                Debug.Log(
+                    $"Loading '{sceneName}': " +
+                    $"{loadOperation.progress * 100f:0}% complete.",
+                    this);
+
+                if (elapsedTime >= loadTimeout)
+                {
+                    Debug.LogError(
+                        $"Scene '{sceneName}' did not finish loading within " +
+                        $"{loadTimeout} seconds. Check Awake, OnEnable, and Start " +
+                        "methods in the destination scene.",
+                        this);
+
+                    yield break;
+                }
+
+                yield return null;
+            }
+
+            Debug.Log(
+                $"Scene '{sceneName}' loaded successfully.",
+                this);
         }
     }
 }
