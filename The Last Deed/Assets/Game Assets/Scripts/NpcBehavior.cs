@@ -14,6 +14,8 @@ public class NpcBehavior : MonoBehaviour
     [SerializeField] private float itemArcHeight = 0.25f;
 
     [Header("Objective / Mission")]
+    [SerializeField] private string missionName;
+
     [SerializeField, TextArea(2, 5)]
     private string objective;
 
@@ -23,6 +25,9 @@ public class NpcBehavior : MonoBehaviour
 
     private int currentMissionStageIndex = -1;
     private bool objectiveComplete;
+
+    public string MissionName =>
+        missionName;
 
     public string Objective
     {
@@ -55,7 +60,8 @@ public class NpcBehavior : MonoBehaviour
             objectiveComplete = true;
 
             Debug.Log(
-                $"Objective completed for NPC {gameObject.name}: {objective}",
+                $"Objective completed for NPC {gameObject.name}: " +
+                $"{objective}",
                 this);
 
             return;
@@ -68,8 +74,6 @@ public class NpcBehavior : MonoBehaviour
         {
             return;
         }
-
-        currentStage.Complete();
 
         Debug.Log(
             $"Mission stage completed for NPC {gameObject.name}: " +
@@ -548,6 +552,12 @@ public class NpcBehavior : MonoBehaviour
     {
         return stageIndex < currentMissionStageIndex;
     }
+
+    public void ResetMissionProgress()
+    {
+        currentMissionStageIndex = -1;
+        objectiveComplete = false;
+    }
 }
 
 [System.Serializable]
@@ -559,21 +569,9 @@ public class MissionStage
     [SerializeField, TextArea(2, 5)]
     private string objective;
 
-    [Header("Assigned Object")]
-    [SerializeField] private UnityEngine.Object assignedThing;
+    public string StageName =>
+        stageName;
 
-    [SerializeField] private string requiredTag;
-
-    [Header("Completion")]
-    [SerializeField] private UnityEvent onStageCompleted;
-
-    public string StageName => stageName;
-    public string Objective => objective;
-    public UnityEngine.Object AssignedThing => assignedThing;
-    public string RequiredTag => requiredTag;
-
-    public void Complete()
-    {
-        onStageCompleted?.Invoke();
-    }
+    public string Objective =>
+        objective;
 }

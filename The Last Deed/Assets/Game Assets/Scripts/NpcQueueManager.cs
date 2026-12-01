@@ -77,6 +77,7 @@ namespace GameAssets.Scripts
         private bool dialogueStarted;
         private bool dialogueFinished;
         private bool isResolving;
+        private bool acceptedNpcSceneLoadStarted;
 
         public static NpcBehavior AcceptedNpc
         {
@@ -275,37 +276,31 @@ namespace GameAssets.Scripts
                 return false;
             }
 
-            NpcBehavior acceptedNpc = npcs[0];
+            NpcBehavior acceptedNpc =
+                npcs[0];
 
-            AcceptedNpc = acceptedNpc;
+            acceptedNpc.ResetMissionProgress();
+
+            AcceptedNpc =
+                acceptedNpc;
 
             Debug.Log(
                 $"Accepted NPC: {acceptedNpc.gameObject.name}\n" +
                 $"Objective: {acceptedNpc.Objective}",
                 acceptedNpc);
 
-            acceptedNpc.transform.SetParent(null, true);
-            DontDestroyOnLoad(acceptedNpc.gameObject);
+            acceptedNpc.transform.SetParent(
+                null,
+                true);
 
-            string sceneName = acceptedNpcSceneName == null
-                ? string.Empty
-                : acceptedNpcSceneName.Trim();
+            DontDestroyOnLoad(
+                acceptedNpc.gameObject);
 
-            if (!string.IsNullOrEmpty(sceneName))
-            {
-                acceptedNpcSceneName = sceneName;
+            acceptedNpcSceneLoadStarted =
+                true;
 
-                StartCoroutine(
-                    LoadAcceptedNpcScene());
-            }
-            else
-            {
-                Debug.LogError(
-                    "NpcQueueManager requires an accepted NPC scene name.",
-                    this);
-            }
-
-            acceptedNpc.CompleteObjective();
+            StartCoroutine(
+                LoadAcceptedNpcScene());
 
             onNpcAccepted?.Invoke();
 
@@ -327,7 +322,8 @@ namespace GameAssets.Scripts
 
         private bool CanMakeDecision()
         {
-            if (npcs.Count == 0 ||
+            if (acceptedNpcSceneLoadStarted ||
+                npcs.Count == 0 ||
                 npcs[0] == null ||
                 npcs[0].PlacedObject == null ||
                 npcs[0].IsPlacingObject ||
@@ -338,7 +334,9 @@ namespace GameAssets.Scripts
                 return false;
             }
 
-            nextDecisionTime = Time.time + decisionCooldown;
+            nextDecisionTime =
+                Time.time + decisionCooldown;
+
             return true;
         }
 
@@ -546,70 +544,29 @@ namespace GameAssets.Scripts
 
         private IEnumerator LoadAcceptedNpcScene()
         {
-            string sceneName = acceptedNpcSceneName == null
-                ? string.Empty
-                : acceptedNpcSceneName.Trim();
+            yield return null;
 
-            if (string.IsNullOrEmpty(sceneName))
+            if (SceneManager.GetActiveScene().name !=
+                acceptedNpcSceneName)
             {
-                Debug.LogError(
-                    "Accepted NPC scene name is empty.",
-                    this);
+                SceneManager.LoadScene(
+                    acceptedNpcSceneName);
+            }
+        }
 
-                yield break;
+        public static void FinishAcceptedMission()
+        {
+            if (AcceptedNpc == null)
+            {
+                return;
             }
 
-            Time.timeScale = 1f;
+            NpcBehavior completedNpc =
+                AcceptedNpc;
 
-            Debug.Log(
-                $"Starting async load for scene '{sceneName}'.",
-                this);
+            AcceptedNpc = null;
 
-            AsyncOperation loadOperation =
-                SceneManager.LoadSceneAsync(
-                    sceneName,
-                    LoadSceneMode.Single);
-
-            if (loadOperation == null)
-            {
-                Debug.LogError(
-                    $"Unity could not start loading scene '{sceneName}'.",
-                    this);
-
-                yield break;
-            }
-
-            loadOperation.allowSceneActivation = true;
-
-            float elapsedTime = 0f;
-            const float loadTimeout = 30f;
-
-            while (!loadOperation.isDone)
-            {
-                elapsedTime += Time.unscaledDeltaTime;
-
-                Debug.Log(
-                    $"Loading '{sceneName}': " +
-                    $"{loadOperation.progress * 100f:0}% complete.",
-                    this);
-
-                if (elapsedTime >= loadTimeout)
-                {
-                    Debug.LogError(
-                        $"Scene '{sceneName}' did not finish loading within " +
-                        $"{loadTimeout} seconds. Check Awake, OnEnable, and Start " +
-                        "methods in the destination scene.",
-                        this);
-
-                    yield break;
-                }
-
-                yield return null;
-            }
-
-            Debug.Log(
-                $"Scene '{sceneName}' loaded successfully.",
-                this);
+            Destroy(completedNpc.gameObject);
         }
     }
 }

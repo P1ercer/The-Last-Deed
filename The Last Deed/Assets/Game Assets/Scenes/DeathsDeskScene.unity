@@ -3165,14 +3165,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1026668068438285857, guid: 81138ac19e625bf45ad983b909dc3e3b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.494
-      objectReference: {fileID: 0}
-    - target: {fileID: 1026668068438285857, guid: 81138ac19e625bf45ad983b909dc3e3b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.731
-      objectReference: {fileID: 0}
     - target: {fileID: 1401570975418356371, guid: 81138ac19e625bf45ad983b909dc3e3b, type: 3}
       propertyPath: vrEyes
       value: 
@@ -3240,14 +3232,6 @@ PrefabInstance:
     - target: {fileID: 6092505394438388630, guid: 81138ac19e625bf45ad983b909dc3e3b, type: 3}
       propertyPath: m_Name
       value: Queue Manager
-      objectReference: {fileID: 0}
-    - target: {fileID: 6494451978869965273, guid: 81138ac19e625bf45ad983b909dc3e3b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.5039997
-      objectReference: {fileID: 0}
-    - target: {fileID: 6494451978869965273, guid: 81138ac19e625bf45ad983b909dc3e3b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.32700157
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

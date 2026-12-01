@@ -17,6 +17,9 @@ namespace GameAssets.Scripts
 
         [Header("Canvas Text")]
         [SerializeField] private TMP_Text objectiveText;
+        [Header("Objective Display")]
+        [SerializeField] private Color completedObjectiveColor =
+            new Color(0.6f, 0.6f, 0.6f, 1f);
 
         private bool wasPrimaryButtonPressed;
         private InputDevice leftControllerDevice;
@@ -121,11 +124,6 @@ namespace GameAssets.Scripts
             StringBuilder text =
                 new StringBuilder();
 
-            text.AppendLine(
-                $"NPC: {acceptedNpc.name}");
-
-            text.AppendLine();
-
             if (acceptedNpc.MissionStageCount == 0)
             {
                 text.AppendLine(
@@ -152,22 +150,52 @@ namespace GameAssets.Scripts
                 string stageStatus =
                     isComplete ? "[Complete]" : "[Active]";
 
+                string completedColor =
+                    ColorUtility.ToHtmlStringRGBA(
+                        completedObjectiveColor);
+
+                string stageText =
+                    $"{stageStatus} Stage {i + 1}: " +
+                    $"{stage.StageName}";
+
+                string objectiveStageText =
+                    stage.Objective;
+
+                if (isComplete)
+                {
+                    stageText =
+                        $"<color=#{completedColor}>" +
+                        $"{stageText}</color>";
+
+                    objectiveStageText =
+                        $"<color=#{completedColor}>" +
+                        $"{objectiveStageText}</color>";
+                }
+
                 text.AppendLine();
 
-                text.AppendLine(
-                    $"{stageStatus} Stage {i + 1}: " +
-                    stage.StageName);
+                text.AppendLine(stageText);
 
-                text.AppendLine(
-                    stage.Objective);
+                text.AppendLine();
 
-                if (stage.AssignedThing != null)
-                {
-                    text.AppendLine(
-                        $"Assigned: " +
-                        $"{stage.AssignedThing.name}");
-                }
+                text.AppendLine(objectiveStageText);
             }
+
+            string objectiveTextValue =
+                acceptedNpc.Objective;
+
+            if (acceptedNpc.IsObjectiveComplete)
+            {
+                string completedColor =
+                    ColorUtility.ToHtmlStringRGBA(
+                        completedObjectiveColor);
+
+                objectiveTextValue =
+                    $"<color=#{completedColor}>" +
+                    $"{objectiveTextValue}</color>";
+            }
+
+            text.AppendLine(objectiveTextValue);
 
             objectiveText.text =
                 text.ToString();

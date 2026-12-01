@@ -35,6 +35,7 @@ TagManager:
   - projectile
   - paper
   - environmental
+  - Objective
   layers:
   - Default
   - TransparentFX
