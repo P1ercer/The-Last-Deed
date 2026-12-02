@@ -9,13 +9,12 @@ namespace GameAssets.Scripts
         [Header("Mission")]
         [SerializeField] private string missionName;
 
-        [Header("Right Controller Touch")]
+        [Header("Completion")]
+        [SerializeField] private bool disableAfterCompletion = true;
+        [SerializeField] private string completionSceneName;
+
         [SerializeField] private Transform rightController;
         [SerializeField] private float touchDistance = 0.15f;
-        [SerializeField] private bool disableAfterCompletion = true;
-
-        [Header("Completion Scene")]
-        [SerializeField] private string completionSceneName;
 
         private InputDevice rightControllerDevice;
         private bool wasPrimaryButtonPressed;
@@ -53,8 +52,7 @@ namespace GameAssets.Scripts
             wasSecondaryButtonPressed =
                 isSecondaryButtonPressed;
 
-            if (wasPressedThisFrame &&
-                IsRightControllerTouching())
+            if (wasPressedThisFrame)
             {
                 TryCompleteObjective();
             }
@@ -158,7 +156,7 @@ namespace GameAssets.Scripts
 
             while (currentTransform != null)
             {
-                if (currentTransform.tag == "objective item")
+                if (currentTransform.CompareTag("Objective"))
                 {
                     return true;
                 }

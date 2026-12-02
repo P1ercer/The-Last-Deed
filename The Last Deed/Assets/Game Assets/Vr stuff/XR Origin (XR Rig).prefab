@@ -3296,14 +3296,14 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2349305230303767882}
-  m_LocalRotation: {x: -0, y: -0.7352256, z: -0, w: 0.6778225}
+  m_LocalRotation: {x: 0.47929087, y: -0.5198849, z: 0.5198849, w: 0.47929087}
   m_LocalPosition: {x: 0, y: 0, z: -0.099}
   m_LocalScale: {x: 0.0004588175, y: 0.00032442145, z: 0.0014709843}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3529987983038715598}
   m_Father: {fileID: 6113423418628178142}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: -94.653, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0.002, y: 0.099}
@@ -7663,9 +7663,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameAssets.Scripts.ObjectiveCanvasController
   objectiveCanvas: {fileID: 2349305230303767882}
   leftController: {fileID: 6113423418628178142}
-  canvasLocalPosition: {x: 0, y: 0.05, z: 0.15}
+  canvasLocalPosition: {x: 0, y: 0.1, z: 0.15}
   canvasLocalEulerAngles: {x: 0, y: 0, z: 0}
   objectiveText: {fileID: 7465949742710871655}
+  completedObjectiveColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
 --- !u!1 &6864572494028858826
 GameObject:
   m_ObjectHideFlags: 0
@@ -8319,7 +8320,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -0.0244, y: -0.1176}
+  m_AnchoredPosition: {x: -0.0244, y: -0.0803}
   m_SizeDelta: {x: 1086, y: 578}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &8699316860853414554

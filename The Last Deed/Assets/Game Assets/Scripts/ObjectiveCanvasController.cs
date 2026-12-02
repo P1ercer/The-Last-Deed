@@ -13,7 +13,7 @@ namespace GameAssets.Scripts
         [SerializeField] private Vector3 canvasLocalPosition =
             new Vector3(0f, 0.05f, 0.15f);
         [SerializeField] private Vector3 canvasLocalEulerAngles =
-            new Vector3(0f, 0f, 0f);
+            new Vector3(45f, 0f, 0f);
 
         [Header("Canvas Text")]
         [SerializeField] private TMP_Text objectiveText;
@@ -36,8 +36,11 @@ namespace GameAssets.Scripts
                 objectiveCanvas.transform.localPosition =
                     canvasLocalPosition;
 
-                objectiveCanvas.transform.localEulerAngles =
-                    canvasLocalEulerAngles;
+                objectiveCanvas.transform.localRotation =
+                    Quaternion.Euler(
+                        45f,
+                        0f,
+                        0f);
 
                 objectiveCanvas.SetActive(false);
             }
