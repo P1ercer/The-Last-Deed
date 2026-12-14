@@ -31,6 +31,7 @@
     "com.unity.postprocessing": "3.5.4",
     "com.unity.probuilder": "6.1.4",
     "com.unity.render-pipelines.core": "17.3.0",
+    "com.unity.render-pipelines.high-definition": "17.3.0",
     "com.unity.render-pipelines.universal": "17.3.0",
     "com.unity.render-pipelines.universal-config": "17.0.3",
     "com.unity.searcher": "4.9.5",
